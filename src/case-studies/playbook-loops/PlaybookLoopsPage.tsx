@@ -323,7 +323,7 @@ export default function PlaybookLoopsPage() {
             }}>
               {[
                 { label: "Role", value: "Lead Product Designer" },
-                { label: "Timeline", value: "12 months" },
+                { label: "Timeline", value: "8 months" },
                 { label: "Team", value: "Product Manager, Engineering Team, UX Design Team" },
                 { label: "Scope", value: "Complex workflows, Interaction design, Automation" },
               ].map((item, index) => (
