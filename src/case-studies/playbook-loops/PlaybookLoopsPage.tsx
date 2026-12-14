@@ -187,12 +187,12 @@ function SurfaceTabs({ isMobile }: { isMobile: boolean }) {
 
   return (
     <div>
-      <div style={{ display: "flex", borderBottom: "1px solid rgba(0,0,0,0.09)", marginBottom: 28 }}>
+      <div role="tablist" style={{ display: "flex", borderBottom: "1px solid rgba(0,0,0,0.09)", marginBottom: 28, overflowX: "auto", scrollbarWidth: "none" }}>
         {SURFACES.map(surface => {
           const isActive = active === surface;
           return (
-            <button key={surface} onClick={() => setActive(surface)} style={{
-              padding: "10px 20px", border: "none", background: "transparent",
+            <button key={surface} role="tab" aria-selected={isActive} onClick={() => setActive(surface)} style={{
+              padding: isMobile ? "10px 12px" : "10px 20px", border: "none", background: "transparent",
               fontSize: "0.82rem", fontWeight: isActive ? 600 : 400,
               color: isActive ? ACCENT : "#888",
               borderBottom: `2px solid ${isActive ? ACCENT : "transparent"}`,
@@ -247,10 +247,12 @@ function SurfaceTabs({ isMobile }: { isMobile: boolean }) {
 /* ── Page ─────────────────────────────────────────────── */
 
 export default function PlaybookLoopsPage() {
-  const { isMobile } = useBreakpoint();
+  const { isMobile, isTablet } = useBreakpoint();
+  // Text + visual rows stack below desktop width (<1024px) so neither column gets squeezed.
+  const stack = isTablet;
   usePageMeta({ title: `${P.title} — Ofek Elkayam`, description: P.seoDescription, path: `/work/${P.slug}` });
-  const grid2col = isMobile ? "1fr" : "1fr 1.6fr";
-  const gap2col  = isMobile ? "24px" : "80px";
+  const grid2col = stack ? "1fr" : "1fr 1.6fr";
+  const gap2col  = isMobile ? "24px" : stack ? "40px" : "80px";
   const SP = isMobile ? "60px 20px" : "100px 40px";
   const MP = isMobile ? "48px 20px" : "80px 40px";
 
@@ -274,7 +276,7 @@ export default function PlaybookLoopsPage() {
             </div>
           </FadeIn>
 
-          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? "40px" : "72px", alignItems: "start" }}>
+          <div style={{ display: "grid", gridTemplateColumns: stack ? "1fr" : "1fr 1fr", gap: isMobile ? "40px" : stack ? "48px" : "72px", alignItems: "start" }}>
             <div>
               <FadeIn delay={0.05}>
                 <p style={{ fontSize: "0.7rem", color: ACCENT, letterSpacing: "0.12em", fontWeight: 600, marginBottom: "20px" }}>{P.title}</p>

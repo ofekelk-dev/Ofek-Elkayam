@@ -217,6 +217,7 @@ function PatternFrameworkVisual({ isMobile }: { isMobile: boolean }) {
 
   return (
     <div
+      className="ba-visual"
       style={{
         borderRadius: "18px",
         border: "1px solid #E2DFD9",
@@ -225,6 +226,7 @@ function PatternFrameworkVisual({ isMobile }: { isMobile: boolean }) {
       }}
     >
       <div
+        className="ba-grid"
         style={{
           display: "grid",
           gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 1fr) auto minmax(0, 1fr)",
@@ -263,6 +265,7 @@ function PatternFrameworkVisual({ isMobile }: { isMobile: boolean }) {
         </div>
 
         <div
+          className="ba-arrow"
           aria-hidden="true"
           style={{
             display: "flex",
@@ -543,7 +546,9 @@ function Stage({
 }
 
 export default function FeatureDiscoveryPage() {
-  const { isMobile } = useBreakpoint();
+  const { isMobile, isTablet } = useBreakpoint();
+  // Text + visual rows stack below desktop width (<1024px) so neither column gets squeezed.
+  const stack = isTablet;
   usePageMeta({ title: `${P.title} — Ofek Elkayam`, description: P.seoDescription, path: `/work/${P.slug}` });
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
 
@@ -567,8 +572,8 @@ export default function FeatureDiscoveryPage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 1fr) minmax(0, 1fr)",
-              gap: isMobile ? "38px" : "72px",
+              gridTemplateColumns: stack ? "1fr" : "minmax(0, 1fr) minmax(0, 1fr)",
+              gap: isMobile ? "38px" : stack ? "48px" : "72px",
               alignItems: "center",
             }}
           >
@@ -695,8 +700,8 @@ export default function FeatureDiscoveryPage() {
             maxWidth: "1160px",
             margin: "0 auto",
             display: "grid",
-            gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 2fr) minmax(0, 3fr)",
-            gap: isMobile ? "34px" : "72px",
+            gridTemplateColumns: stack ? "1fr" : "minmax(0, 2fr) minmax(0, 3fr)",
+            gap: isMobile ? "34px" : stack ? "48px" : "72px",
             alignItems: "center",
           }}
         >
@@ -773,7 +778,7 @@ export default function FeatureDiscoveryPage() {
         belowContent={
           <div>
             <div style={{ marginBottom: isMobile ? "24px" : "32px" }}>
-              <PlatformFlowVisual isMobile={isMobile} />
+              <PlatformFlowVisual isMobile={isTablet} />
             </div>
             <Img zoomable
               src={featureDiscoveryCover}

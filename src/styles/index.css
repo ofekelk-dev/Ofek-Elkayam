@@ -245,3 +245,10 @@ html {
 @media (hover: none) {
   .zoomable-img__badge { opacity: 0.9; transform: scale(1); }
 }
+
+/* ── Before/After visual (Feature Discovery): stack when its column is narrow ── */
+.ba-visual { container-type: inline-size; overflow-wrap: break-word; }
+@container (max-width: 560px) {
+  .ba-grid { grid-template-columns: 1fr !important; }
+  .ba-arrow { transform: rotate(90deg); }
+}

@@ -26,7 +26,9 @@ function SectionLabel({ n, label }: { n: string; label: string }) {
 
 /* ── Page ────────────────────────────────────────── */
 export default function UnifiedFiltersPage() {
-  const { isMobile } = useBreakpoint();
+  const { isMobile, isTablet } = useBreakpoint();
+  // Text + visual rows stack below desktop width (<1024px) so neither column gets squeezed.
+  const stack = isTablet;
   usePageMeta({ title: `${P.title} — Ofek Elkayam`, description: P.seoDescription, path: `/work/${P.slug}` });
   return (
     <article style={{ background: "#FFFFFF", color: "#131416" }}>
@@ -51,7 +53,7 @@ export default function UnifiedFiltersPage() {
             </div>
           </FadeIn>
 
-          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? "40px" : "80px", alignItems: "center" }}>
+          <div style={{ display: "grid", gridTemplateColumns: stack ? "1fr" : "1fr 1fr", gap: isMobile ? "40px" : stack ? "48px" : "80px", alignItems: "center" }}>
             <div>
               <FadeIn delay={0.05}>
                 <p style={{ fontSize: "0.7rem", color: P.accent, letterSpacing: "0.12em", fontWeight: 600, marginBottom: "20px" }}>
@@ -168,7 +170,7 @@ export default function UnifiedFiltersPage() {
           <FadeIn>
             <SectionLabel n="01" label="The Problem" />
           </FadeIn>
-          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1.6fr", gap: isMobile ? "24px" : "80px", alignItems: "start" }}>
+          <div style={{ display: "grid", gridTemplateColumns: stack ? "1fr" : "1fr 1.6fr", gap: isMobile ? "24px" : stack ? "40px" : "80px", alignItems: "start" }}>
             <FadeIn delay={0.05}>
               <p style={{
                 fontSize: "clamp(1.4rem, 2.5vw, 2rem)",
@@ -197,7 +199,7 @@ export default function UnifiedFiltersPage() {
           <FadeIn>
             <SectionLabel n="02" label="Research Findings" />
           </FadeIn>
-          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "repeat(2, 1fr)" : "repeat(3, 1fr)", gap: "16px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "repeat(2, minmax(0, 1fr))" : "repeat(3, 1fr)", gap: "16px" }}>
             {[
               {
                 title: "Mental Models",
@@ -315,7 +317,7 @@ export default function UnifiedFiltersPage() {
           <FadeIn>
             <SectionLabel n="04" label="The Unified Pattern" />
           </FadeIn>
-          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1.8fr", gap: isMobile ? "28px" : "72px", alignItems: "start" }}>
+          <div style={{ display: "grid", gridTemplateColumns: stack ? "1fr" : "1fr 1.8fr", gap: isMobile ? "28px" : stack ? "40px" : "72px", alignItems: "start" }}>
             <FadeIn delay={0.05}>
               <h2 style={{
                 fontSize: "clamp(1.4rem, 2.5vw, 2rem)",
@@ -347,7 +349,7 @@ export default function UnifiedFiltersPage() {
           <FadeIn>
             <SectionLabel n="05" label="What Changed in the System" />
           </FadeIn>
-          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 2fr", gap: isMobile ? "16px" : "80px", alignItems: "start", marginBottom: "64px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: stack ? "1fr" : "1fr 2fr", gap: isMobile ? "16px" : stack ? "24px" : "80px", alignItems: "start", marginBottom: "64px" }}>
             <FadeIn delay={0.05}>
               <h2 style={{ fontSize: "clamp(1.4rem, 2.5vw, 2rem)", fontWeight: 400, letterSpacing: "0", color: "#0D0D0D", lineHeight: 1.3 }}>
                 What changed in the system
@@ -367,7 +369,7 @@ export default function UnifiedFiltersPage() {
               <div style={{ flex: 1, height: "1px", background: "rgba(0,0,0,0.1)" }} />
             </div>
           </FadeIn>
-          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "repeat(2, 1fr)" : "repeat(4, 1fr)", gap: "12px", marginBottom: "48px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "repeat(2, minmax(0, 1fr))" : "repeat(4, 1fr)", gap: "12px", marginBottom: "48px" }}>
             {([
               {
                 title: "Unified filtering structure",
@@ -439,7 +441,7 @@ export default function UnifiedFiltersPage() {
               <div style={{ flex: 1, height: "1px", background: "rgba(0,0,0,0.1)" }} />
             </div>
           </FadeIn>
-          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "repeat(2, 1fr)" : "repeat(3, 1fr)", gap: "12px", marginBottom: "48px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "repeat(2, minmax(0, 1fr))" : "repeat(3, 1fr)", gap: "12px", marginBottom: "48px" }}>
             {([
               {
                 title: "Improved action hierarchy",

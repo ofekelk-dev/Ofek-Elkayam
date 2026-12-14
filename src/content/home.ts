@@ -62,7 +62,7 @@ export const experience = {
   heading: "Experience, in short",
   items: [
     {
-      role: "UX Designer",
+      role: "Product Designer",
       org: "Google SecOps",
       detail:
         "Enterprise security tools, filtering frameworks, feature adoption platforms, automation workflows, design systems, and complex product flows.",

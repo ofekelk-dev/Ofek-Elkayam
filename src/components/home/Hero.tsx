@@ -207,10 +207,14 @@ const MOBILE_POS = {
 } as const;
 
 export function Hero() {
-  const { isMobile } = useBreakpoint();
+  const { isMobile, isTablet } = useBreakpoint();
+  // Tablet (768–1023px): the headline fills most of the width, so side chips sit 20px further out.
+  const edge = isTablet && !isMobile ? "-20px" : "0";
   // Smaller drift on mobile so fragments don't wander over the text.
   const d = (x: number[], y: number[], duration: number, delay = 0) =>
-    isMobile ? drift(x.map((v) => v * 0.4), y.map((v) => v * 0.4), duration, delay) : drift(x, y, duration, delay);
+    isMobile ? drift(x.map((v) => v * 0.4), y.map((v) => v * 0.4), duration, delay)
+    : isTablet ? drift(x.map((v) => v * 0.6), y.map((v) => v * 0.6), duration, delay)
+    : drift(x, y, duration, delay);
   const m = (desktop: MotionStyle, mobile: MotionStyle): MotionStyle =>
     isMobile ? { position: "absolute", zIndex: desktop.zIndex, opacity: desktop.opacity, scale: 0.88, ...mobile } : desktop;
 
@@ -262,23 +266,23 @@ export function Hero() {
 
         {/* ── LEFT COLUMN — drift mostly vertical, stay at left edge ── */}
         {/* Filter input */}
-        <motion.div {...d([0, -12, -5, 0], [0, -18, -8, 0], 8.6, 0.3)} style={m({ position: "absolute", top: "160px", left: "0", zIndex: 8, opacity: 0.78 }, MOBILE_POS.filter)}>
+        <motion.div {...d([0, -12, -5, 0], [0, -18, -8, 0], 8.6, 0.3)} style={m({ position: "absolute", top: "160px", left: edge, zIndex: 8, opacity: 0.78 }, MOBILE_POS.filter)}>
           <FilterInput />
         </motion.div>
 
         {/* Severity chip */}
-        <motion.div {...d([0, -10, -4, 0], [0, 16, 7, 0], 6.4, 1.0)} style={m({ position: "absolute", top: "280px", left: "0", zIndex: 9, opacity: 0.76 }, MOBILE_POS.severity)}>
+        <motion.div {...d([0, -10, -4, 0], [0, 16, 7, 0], 6.4, 1.0)} style={m({ position: "absolute", top: "280px", left: edge, zIndex: 9, opacity: 0.76 }, MOBILE_POS.severity)}>
           <SeverityChip />
         </motion.div>
 
         {/* ── RIGHT COLUMN — drift mostly vertical, stay at right edge ── */}
-        {/* Workflow nodes */}
-        <motion.div {...d([0, 10, 4, 0], [0, -16, -7, 0], 9.4, 1.2)} style={m({ position: "absolute", top: "155px", right: "0", zIndex: 7, opacity: 0.72 }, MOBILE_POS.workflow)}>
+        {/* Workflow nodes — beside the short first headline line, clear of the longer second line */}
+        <motion.div {...d([0, 10, 4, 0], [0, -16, -7, 0], 9.4, 1.2)} style={m({ position: "absolute", top: isTablet ? "64px" : "80px", right: edge, zIndex: 7, opacity: 0.72 }, MOBILE_POS.workflow)}>
           <WorkflowNodes />
         </motion.div>
 
         {/* Status chip */}
-        <motion.div {...d([0, 12, 5, 0], [0, 18, 8, 0], 7.8, 1.6)} style={m({ position: "absolute", top: "275px", right: "0", zIndex: 7, opacity: 0.84 }, MOBILE_POS.status)}>
+        <motion.div {...d([0, 12, 5, 0], [0, 18, 8, 0], 7.8, 1.6)} style={m({ position: "absolute", top: "275px", right: edge, zIndex: 7, opacity: 0.84 }, MOBILE_POS.status)}>
           <StatusChip />
         </motion.div>
 
