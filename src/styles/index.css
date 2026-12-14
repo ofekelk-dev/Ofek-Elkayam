@@ -1,0 +1,247 @@
+/*
+ * Global styles.
+ *
+ * Order matters and mirrors the original build:
+ *   1. self-hosted fonts
+ *   2. Tailwind (preflight + utilities)
+ *   3. theme variables + base element styles
+ *   4. the portfolio "readability layer" that normalises text sizes by role
+ *
+ * NOTE: the site uses a 14px root font size, so every `rem` value in the
+ * components is relative to 14px — exactly as on the original Figma Make site.
+ */
+@import './fonts.css';
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 14px;
+  --background: #ffffff;
+  --foreground: oklch(0.145 0 0);
+  --border: rgba(0, 0, 0, 0.1);
+  --ring: oklch(0.708 0 0);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+/* Design tokens (mirrors src/theme/tokens.ts) — usable as Tailwind classes, e.g. text-ink, bg-surface-warm */
+@theme {
+  --color-ink: #131416;
+  --color-ink-strong: #0d0d0d;
+  --color-heading: #111;
+  --color-body: #444;
+  --color-muted: #666;
+  --color-label: #aaa;
+  --color-surface-warm: #f8f7f4;
+  --color-accent-filters: #7c3aed;
+  --color-accent-discovery: #ff8b00;
+  --color-accent-loops: #9f4e73;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Google Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/*
+ * Portfolio readability layer.
+ * Headings intentionally remain untouched; the rules below improve reading
+ * sizes by role rather than scaling the whole type system proportionally.
+ */
+.portfolio-shell {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.portfolio-shell p:not([style*="clamp"]):not(.product-demo *) {
+  font-size: 17px !important;
+  line-height: 1.6 !important;
+}
+
+.portfolio-shell a:not(.product-demo *),
+.portfolio-shell button:not(.product-demo *) {
+  font-size: 15px !important;
+  line-height: 1.5;
+}
+
+.portfolio-shell span:not(.product-demo *) {
+  font-size: 14px !important;
+  line-height: 1.5;
+}
+
+.portfolio-shell input:not(.product-demo *),
+.portfolio-shell textarea:not(.product-demo *),
+.portfolio-shell select:not(.product-demo *) {
+  font-size: 16px !important;
+  line-height: 1.5;
+}
+
+.portfolio-shell p[style*="letter-spacing: 0.1em"]:not(.product-demo *),
+.portfolio-shell p[style*="letter-spacing: 0.12em"]:not(.product-demo *) {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+.portfolio-shell #experience div[style*="font-size"] {
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+}
+
+.portfolio-shell .product-demo {
+  font-size: 13px;
+}
+
+.portfolio-shell article {
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+.portfolio-shell article > section {
+  height: auto;
+  min-height: 0;
+  scroll-snap-align: none;
+  scroll-snap-stop: normal;
+}
+
+@media (max-width: 767px) {
+  .portfolio-shell {
+    font-size: 17px;
+  }
+
+  .portfolio-shell p:not([style*="clamp"]):not(.product-demo *) {
+    font-size: 17px !important;
+  }
+}
+
+/* Accessibility: "Skip to content" link, visible only when focused with the keyboard. */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2147483647;
+  transform: translateY(-200%);
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  padding: 8px 12px;
+  text-decoration: none;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+
+/* ── Zoomable images: click / Enter opens full screen ───────────────── */
+.zoomable-img {
+  all: unset;
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  border-radius: inherit;
+}
+.zoomable-img:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: 4px;
+}
+.zoomable-img__badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: rgba(20, 20, 22, 0.62);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+.zoomable-img:hover .zoomable-img__badge,
+.zoomable-img:focus-visible .zoomable-img__badge {
+  opacity: 1;
+  transform: scale(1);
+}
+@media (hover: none) {
+  .zoomable-img__badge { opacity: 0.9; transform: scale(1); }
+}
